@@ -5,6 +5,10 @@ from asyncio import Queue
 app: FastAPI = FastAPI()
 image_queue: Queue[UploadFile] = Queue()
 AI_MODEL = "qwen3-vl:2b"
+FALLBACK_RESPONSE = {
+    "didReply": False,
+    "message": "No response from AI model.",
+}
 
 @app.post("/image-upload")
 async def file_upload(
@@ -41,8 +45,8 @@ async def ping():
 
 @app.get("/dashboard")
 async def webpage():
-    with open("index.html", "r") as f:
-        content = f.read()
+    with open("index.html", "r") as page:
+        content = page.read()
     return Response(content=content, media_type="text/html")
 
 @app.get("/")
@@ -51,14 +55,19 @@ async def redirect_to_dashboard():
 
 @app.get("/help")
 async def api_docs():
-    with open("docs.html", "r") as f:
-        content = f.read()
+    with open("docs.html", "r") as page:
+        content = page.read()
     return Response(content=content, media_type="text/html")
 
-async def analyse_image(model: str, queue: Queue):
+async def analyse_image(model: str, queue: Queue):      # Código temporário de teste
     while queue.qsize() > 0:
-        file = await queue.get()
-        result = await analisar(model, file)
-        queue.task_done()
-        with open("test.log", "a") as log_file:
+        file: UploadFile = await queue.get()
+        result = await analisar(modelo=model, imagem=await file.read(),) or FALLBACK_RESPONSE
+        if result != FALLBACK_RESPONSE:
+            result = {
+                "didReply": True,
+                "message": result
+            }
+        queue.task_done()  # Marca a tarefa como concluída na fila
+        with open("test.log", "a+") as log_file:
             log_file.write(f"Processed file: {file.filename}, Result: {result}\n")
