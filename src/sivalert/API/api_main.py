@@ -2,7 +2,7 @@ from fastapi import FastAPI, HTTPException, Response, UploadFile, File, Backgrou
 from fastapi.responses import JSONResponse
 from sivalert.Ollama.analisar import analisar
 from asyncio import Queue
-from .authentication import *
+from sivalert.API.authentication import *
 
 app: FastAPI = FastAPI()
 image_queue: Queue[UploadFile] = Queue()
