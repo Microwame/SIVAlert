@@ -4,17 +4,31 @@
 
 ## API
 
-### Como iniciar a API
+### Setup inicial
+
+#### Setup automático
+
+- Clona o repositório e executa o script, com base no teu sistema operativo, `initial_setup_windows.bat` para windows e `initial_setup_mac_linux.sh` para MacOS/Linux
+
+    ```bash
+        git clone https://github.com/Microwame/SIVAlert.git
+        cd SIVAlert
+        ./<ficheiro de setup>
+    ```
+
+#### Setup manual
 
 1. Instale o python 3.15 em <https://python.org/downloads>
 
-2. Instale o uv com este comando no MacOS/Linux:
+2. Instale o uv com este comando:
+
+    MacOS/Linux:
 
     ```bash
     curl -LsSf https://astral.sh/uv/install.sh | sh
     ```
 
-    na powershell:
+    Windows:
 
     ```powershell
     powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
