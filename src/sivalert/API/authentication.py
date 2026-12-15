@@ -20,8 +20,8 @@ class Database:
         )
         row: tuple | None = cursor.fetchone()
         return row is not None # Return True if the hashed API key exists, otherwise False
-    
-def check_key(key: str, db: Database = Database("sivalert\\Database\\sivalert.db")):
+
+def check_key(key: str, db: Database = Database("src/sivalert/Database/sivalert.db")) -> bool:
     if db.get_key(key):
         return True
     else:
