@@ -2,17 +2,19 @@ from fastapi import FastAPI, HTTPException, Response, UploadFile, File, Backgrou
 from fastapi.responses import JSONResponse
 from sivalert.Ollama.analisar import analisar
 from asyncio import Queue
+from .authentication import *
 
 app: FastAPI = FastAPI()
 image_queue: Queue[UploadFile] = Queue()
-AI_MODEL = "qwen3-vl:2b"
-FALLBACK_RESPONSE = {
+AI_MODEL: str = "qwen3-vl:2b"
+FALLBACK_RESPONSE: dict[str, bool | str] = {
     "didReply": False,
     "message": "No response from AI model.",
 }
 
-@app.post("/image-upload")
+@app.post("/image-upload/{api_key}")
 async def file_upload(
+    api_key: str,
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
 ):
@@ -20,6 +22,12 @@ async def file_upload(
         raise HTTPException(
             status_code=400,
             detail="No file uploaded."
+        )
+        
+    if not check_key(api_key):
+        raise HTTPException(
+            status_code=403,
+            detail="Please provide a valid API key."
         )
 
     if file.content_type not in ["image/jpeg", "image/png"]: # Verifica se o tipo de arquivo é JPEG ou PNG
