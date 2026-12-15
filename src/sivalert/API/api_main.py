@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException, Response, UploadFile, File, BackgroundTasks
+from fastapi.responses import JSONResponse
 from sivalert.Ollama.analisar import analisar
 from asyncio import Queue
 
@@ -37,11 +38,11 @@ async def file_upload(
     
     background_tasks.add_task(analyse_image, AI_MODEL, image_queue)   # Inicia o processamento da imagem em segundo plano
     
-    return Response(content={"status": "Success", "body": "File uploaded successfully."}, media_type="application/json")
+    return JSONResponse(content={"status": "Success", "body": "File uploaded successfully."}, status_code=200)
 
 @app.get("/health")
 async def ping():
-    return Response(content={"status": "Success", "body": "pong!"}, media_type="application/json")
+    return JSONResponse(content={"status": "Success", "body": "pong!"}, status_code=200)
 
 @app.get("/dashboard")
 async def webpage():
