@@ -219,4 +219,8 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# VScode config
 .vscode
+
+# Database with sensitive information
+*.db
