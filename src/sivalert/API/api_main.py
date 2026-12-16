@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, Response, UploadFile, File, BackgroundTasks
+from fastapi import FastAPI, HTTPException, Response, UploadFile, File, BackgroundTasks, Form
 from fastapi.responses import JSONResponse
 from sivalert.Ollama.analisar import analisar
 from asyncio import Queue
@@ -12,10 +12,10 @@ FALLBACK_RESPONSE: dict[str, bool | str] = {
     "message": "No response from AI model.",
 }
 
-@app.post("/image-upload/{api_key}")
+@app.post("/image-upload")
 async def file_upload(
-    api_key: str,
     background_tasks: BackgroundTasks,
+    api_key: str = Form(...),
     file: UploadFile = File(...),
 ):
     if not file:                                            # Verifica se o arquivo foi enviado
