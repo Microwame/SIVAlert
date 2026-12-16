@@ -1,16 +1,12 @@
 from fastapi import FastAPI, HTTPException, Response, UploadFile, File, BackgroundTasks, Form
 from fastapi.responses import JSONResponse
-from sivalert.Ollama.analisar import analisar
 from asyncio import Queue
 from sivalert.API.authentication import *
+from sivalert.API.image_analysis import analyse_image
 
 app: FastAPI = FastAPI()
 image_queue: Queue[UploadFile] = Queue()
 AI_MODEL: str = "qwen3-vl:2b"
-FALLBACK_RESPONSE: dict[str, bool | str] = {
-    "didReply": False,
-    "message": "No response from AI model.",
-}
 
 @app.post("/image-upload")
 async def file_upload(
@@ -67,16 +63,3 @@ async def api_docs():
     with open("docs.html", "r") as page:
         content = page.read()
     return Response(content=content, media_type="text/html")
-
-async def analyse_image(model: str, queue: Queue):      # Código temporário de teste
-    while queue.qsize() > 0:
-        file: UploadFile = await queue.get()
-        result = await analisar(modelo=model, imagem=await file.read(),) or FALLBACK_RESPONSE
-        if result != FALLBACK_RESPONSE:
-            result = {
-                "didReply": True,
-                "message": result
-            }
-        queue.task_done()  # Marca a tarefa como concluída na fila
-        with open("test.log", "a+") as log_file:
-            log_file.write(f"Processed file: {file.filename}, Result: {result}\n")
