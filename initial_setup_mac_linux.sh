@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-set -e
+cd "$(dirname "${BASH_SOURCE[0]}")"
 
-cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
+MODEL="${SIVALERT_MODEL:-qwen3-vl:2b}"
 
 if ! command -v uv >/dev/null 2>&1; then
     if ! command -v curl >/dev/null 2>&1; then
@@ -21,3 +22,15 @@ if ! command -v uv >/dev/null 2>&1; then
 fi
 
 uv sync
+
+# Ollama é opcional para o setup: avisa, mas não falha.
+if ! command -v ollama >/dev/null 2>&1; then
+    echo "Aviso: Ollama nao encontrado. Instala em https://ollama.com/download" >&2
+    echo "Depois corre: ollama pull $MODEL" >&2
+elif ! ollama list >/dev/null 2>&1; then
+    echo "Aviso: o servidor Ollama nao esta a responder. Corre 'ollama serve' num terminal" >&2
+    echo "e depois: ollama pull $MODEL" >&2
+else
+    echo "A descarregar o modelo $MODEL (pode demorar)..."
+    ollama pull "$MODEL" || echo "Aviso: falha ao descarregar $MODEL. Corre 'ollama pull $MODEL' manualmente." >&2
+fi
