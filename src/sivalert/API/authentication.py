@@ -1,5 +1,4 @@
 import sqlite3
-from functools import wraps
 from hashlib import sha256
 
 
