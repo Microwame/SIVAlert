@@ -1,0 +1,3 @@
+# Scripts de setup: manter line endings corretos em qualquer checkout
+*.bat text eol=crlf
+*.sh  text eol=lf
