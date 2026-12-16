@@ -15,7 +15,7 @@ class Database:
         ).hexdigest()
         cursor: sqlite3.Cursor = self.__connection.cursor()
         cursor.execute(
-            """SELECT hashed_api_key FROM keys WHERE hashed_api_key = ?""",
+            """SELECT hashed_api_key FROM apikey WHERE hashed_api_key = ?""",
             (key,)
         )
         row: tuple | None = cursor.fetchone()
