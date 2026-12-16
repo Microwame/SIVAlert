@@ -10,7 +10,7 @@ class Problema(BaseModel):
 async def analisar(modelo: str, imagem: bytes) -> Problema | None:
     prompt = {
         "role": "user",
-        "content": "Analisa esta imagem e responde em português.",
+        "content": "Analisa esta imagem dizendo se é um alerta ou não e responde em portugues.",
         "images": [imagem]
     }
 
