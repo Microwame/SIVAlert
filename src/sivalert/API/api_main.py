@@ -14,17 +14,17 @@ FALLBACK_RESPONSE: dict[str, bool | str] = {
 
 @app.post("/image-upload")
 async def file_upload(
-    background_tasks: BackgroundTasks,
-    api_key: str = Form(...),
-    file: UploadFile = File(...),
+    background_tasks: BackgroundTasks, # Permite a execução de tarefas em segundo plano
+    api_key: str = Form(...), # Recebe a chave da API como um campo de formulário
+    file: UploadFile = File(...), # Recebe o arquivo enviado como um campo de formulário
 ):
-    if not file:                                            # Verifica se o arquivo foi enviado
+    if not file: # Verifica se o arquivo foi enviado
         raise HTTPException(
             status_code=400,
             detail="No file uploaded."
         )
         
-    if not check_key(api_key):
+    if not check_key(api_key):  # Verifica se a chave é válida
         raise HTTPException(
             status_code=403,
             detail="Please provide a valid API key."
