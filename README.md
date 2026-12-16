@@ -11,9 +11,9 @@
 - Clona o repositório e executa o script, com base no teu sistema operativo, `initial_setup_windows.bat` para windows e `initial_setup_mac_linux.sh` para MacOS/Linux
 
     ```bash
-        git clone https://github.com/Microwame/SIVAlert.git
-        cd SIVAlert
-        ./<ficheiro de setup>
+    git clone https://github.com/Microwame/SIVAlert.git
+    cd SIVAlert
+    ./<ficheiro de setup>
     ```
 
 #### Setup manual
