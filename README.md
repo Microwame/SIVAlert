@@ -1,51 +1,70 @@
 # SIVAlert
 
- Sistema Inteligente de Vigilância e Alerta
+Sistema Inteligente de Vigilância e Alerta
 
 ## API
 
-### Setup inicial
+### Instalação
 
-#### Setup automático
+Começa por clonar o repositório e entrar na pasta:
 
-- Clona o repositório e executa o script, com base no teu sistema operativo, `initial_setup_windows.bat` para windows e `initial_setup_mac_linux.sh` para MacOS/Linux
+```bash
+git clone https://github.com/Microwame/SIVAlert.git
+cd SIVAlert
+```
 
-    ```bash
-    git clone https://github.com/Microwame/SIVAlert.git
-    cd SIVAlert
-    ./<ficheiro de setup>
-    ```
+Depois escolhe **uma** das opções: instalação automática ou manual.
 
-#### Setup manual
+#### Opção A: Instalação automática
 
-1. Instale o python 3.15 em <https://python.org/downloads>
+Executa o script correspondente ao teu sistema operativo.
 
-2. Instale o uv com este comando:
+**Windows (PowerShell)**
 
-    MacOS/Linux:
+```powershell
+.\initial_setup_windows.bat
+```
 
-    ```bash
-    curl -LsSf https://astral.sh/uv/install.sh | sh
-    ```
+**macOS/Linux**
 
-    Windows:
+```bash
+chmod +x initial_setup_mac_linux.sh
+./initial_setup_mac_linux.sh
+```
+
+#### Opção B: Instalação manual
+
+1. Instala o [Python 3.15](https://www.python.org/downloads/).
+
+2. Instala o [uv](https://docs.astral.sh/uv/):
+
+    **Windows (PowerShell)**
 
     ```powershell
     powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
     ```
 
-3. Abre a pasta na shell e faz este comando para descarregar os pacotes:
+    **macOS/Linux**
+
+    ```bash
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+    ```
+
+3. Fecha e volta a abrir o terminal, regressa à pasta do projeto e instala as dependências:
 
     ```bash
     uv sync
     ```
 
-4. Inicia o servidor iniciando o script "start.py":
+### Iniciar o servidor
 
-    ```bash
-    uv run src/sivalert/API/start.py
-    ```
+```bash
+uv run src/sivalert/API/start.py
+```
 
-O servidor irá iniciar na porta padrão de http (80)  
-Para ir ao painel vá a <http://127.0.0.1/dashboard>  
-Documentação estará em <http://127.0.0.1/help>
+O servidor usa a porta HTTP predefinida (80).
+
+| Página | Endereço |
+|---|---|
+| Painel | <http://127.0.0.1/dashboard> |
+| Documentação | <http://127.0.0.1/help> |
