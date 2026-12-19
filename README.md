@@ -19,13 +19,13 @@ Depois escolhe **uma** das opções: instalação automática ou manual.
 
 Executa o script correspondente ao teu sistema operativo.
 
-**Windows (PowerShell)**
+##### **Windows (PowerShell)**
 
 ```powershell
 .\initial_setup_windows.bat
 ```
 
-**macOS/Linux**
+##### **macOS/Linux**
 
 ```bash
 chmod +x initial_setup_mac_linux.sh
@@ -65,6 +65,6 @@ uv run src/sivalert/API/start.py
 O servidor usa a porta HTTP predefinida (80).
 
 | Página | Endereço |
-|---|---|
+| --- | --- |
 | Painel | <http://127.0.0.1/dashboard> |
 | Documentação | <http://127.0.0.1/help> |
