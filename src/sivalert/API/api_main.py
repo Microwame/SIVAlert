@@ -1,4 +1,5 @@
 import asyncio
+from enum import Enum
 
 import anyio
 from fastapi import (
@@ -27,6 +28,17 @@ class ResponseModel(BaseModel):
     body: str
 
 
+class ImageType(str, Enum):
+    jpeg = "image/jpeg"
+    jpg = "image/jpg"
+    png = "image/png"
+    gif = "image/gif"
+    webp = "image/webp"
+    bmp = "image/bmp"
+    tiff = "image/tiff"
+    svg = "image/svg+xml"
+
+
 @app.post("/image-upload")
 async def file_upload(
     background_tasks: BackgroundTasks,  # Permite a execução de tarefas em segundo plano
@@ -40,11 +52,16 @@ async def file_upload(
         raise HTTPException(status_code=403, detail="Please provide a valid API key.")
 
     if file.content_type not in [
-        "image/jpeg",
-        "image/png",
-    ]:  # Verifica se o tipo de arquivo é JPEG ou PNG
+        ImageType.jpeg,
+        ImageType.jpg,
+        ImageType.png,
+        ImageType.webp,
+        ImageType.bmp,
+        ImageType.gif,
+    ]:  # Verifica se o tipo de arquivo é compatível com modelos de visão
         raise HTTPException(
-            status_code=415, detail="Invalid file type. Only JPEG and PNG are allowed."
+            status_code=415,
+            detail="Invalid file type. Only JPEG, PNG, WebP, BMP, and GIF are allowed.",
         )
 
     if file.size is not None and file.size > 5 * 1024 * 1024:  # Limite 5 Megabytes
