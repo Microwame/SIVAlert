@@ -11,6 +11,7 @@ from fastapi import (
     UploadFile,
 )
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel
 
 from sivalert.API.authentication import *
 from sivalert.API.image_analysis import analyse_image
@@ -19,6 +20,11 @@ app: FastAPI = FastAPI()
 image_queue: asyncio.Queue[UploadFile] = asyncio.Queue()
 AI_MODEL: str = "qwen3-vl:2b"
 UPLOAD_FILE = File(...)
+
+
+class ResponseModel(BaseModel):
+    status: str
+    body: str
 
 
 @app.post("/image-upload")
@@ -53,14 +59,21 @@ async def file_upload(
     )  # Inicia o processamento da imagem em segundo plano
 
     return JSONResponse(
-        content={"status": "Success", "body": "File uploaded successfully."},
+        content=ResponseModel(
+            status="Success", body="File uploaded successfully."
+        ).model_dump(mode="json"),
         status_code=200,
     )
 
 
 @app.get("/health")
 async def ping():
-    return JSONResponse(content={"status": "Success", "body": "pong!"}, status_code=200)
+    return JSONResponse(
+        content=ResponseModel(
+            status="Success", body="Ping Pong worked! Server online!"
+        ).model_dump(mode="json"),
+        status_code=200,
+    )
 
 
 @app.get("/dashboard")
