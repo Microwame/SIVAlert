@@ -28,7 +28,7 @@ class ResponseModel(BaseModel):
     body: str
 
 
-class ImageType(str, Enum):
+class ImageFormats(str, Enum):
     jpeg = "image/jpeg"
     jpg = "image/jpg"
     png = "image/png"
@@ -37,6 +37,16 @@ class ImageType(str, Enum):
     bmp = "image/bmp"
     tiff = "image/tiff"
     svg = "image/svg+xml"
+
+
+allowed_imageformats: set[ImageFormats] = {
+    ImageFormats.jpeg,
+    ImageFormats.jpg,
+    ImageFormats.png,
+    ImageFormats.webp,
+    ImageFormats.bmp,
+    ImageFormats.gif,
+}
 
 
 @app.post("/image-upload")
@@ -51,14 +61,9 @@ async def file_upload(
     if not check_key(api_key):  # Verifica se a chave é válida
         raise HTTPException(status_code=403, detail="Please provide a valid API key.")
 
-    if file.content_type not in [
-        ImageType.jpeg,
-        ImageType.jpg,
-        ImageType.png,
-        ImageType.webp,
-        ImageType.bmp,
-        ImageType.gif,
-    ]:  # Verifica se o tipo de arquivo é compatível com modelos de visão
+    if (
+        file.content_type not in allowed_imageformats
+    ):  # Verifica se o tipo de arquivo é compatível com modelos de visão
         raise HTTPException(
             status_code=415,
             detail="Invalid file type. Only JPEG, PNG, WebP, BMP, and GIF are allowed.",
